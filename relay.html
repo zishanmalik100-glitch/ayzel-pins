@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>CSV relay</title>
+<p id="s">Loading…</p>
+<script>
+// Hands pins_upload.csv to the Pinterest bulk-upload tab that opened this window (only to in.pinterest.com).
+fetch('pins_upload.csv?v=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
+  if (window.opener) window.opener.postMessage({csv: t}, 'https://in.pinterest.com');
+  document.getElementById('s').textContent = 'Sent ' + t.length + ' characters. You can close this tab.';
+});
+</script>
